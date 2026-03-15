@@ -8,15 +8,21 @@ public class GameOverController : MonoBehaviour
     
     void Start()
     {
-        int finalScore = PlayerPrefs.GetInt("FinalScore", 0);
-        scoreText.text = "Final Score: " + finalScore;
+        if (GameManager.Instance != null)
+        {
+            int finalScore = GameManager.Instance.CurrentScore; 
+            scoreText.text = "Final Score: " + finalScore;
+        }
     }
-    
     public void Retry()
     {
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.ResetState();
+        }
+
         SceneManager.LoadScene("level1");
     }
-    
     public void ReturnToMenu()
     {
         SceneManager.LoadScene("MainMenu");

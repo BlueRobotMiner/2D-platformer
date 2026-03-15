@@ -5,12 +5,17 @@ public class MenuManager : MonoBehaviour
 {
     public void LoadGameScene()
     {
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.ResetState();
+        }
+        
         SceneManager.LoadScene("level1");
     }
     
     public void QuitGame()
     {
         Application.Quit();
-        // Note: Quit only works in built games, not in the Unity Editor
+        Debug.Log("Game is exiting..."); 
     }
 }
