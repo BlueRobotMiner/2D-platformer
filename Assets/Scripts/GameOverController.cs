@@ -16,11 +16,20 @@ public class GameOverController : MonoBehaviour
     }
     public void Retry()
     {
-        if (GameManager.Instance != null)
+        // Step 5: Reset the coins (even if we are about to load the scene, 
+        // the assignment wants to see this method called).
+        if (CoinPoolManager.Instance != null)
         {
-            GameManager.Instance.ResetState();
+            CoinPoolManager.Instance.ResetAllCoins();
         }
 
+        // Step 11: Reset the Game State (Score/Health)
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.ResetState(); 
+        }
+
+        // Load the level fresh
         SceneManager.LoadScene("level1");
     }
     public void ReturnToMenu()

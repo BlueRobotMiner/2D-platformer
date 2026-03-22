@@ -28,13 +28,7 @@ public class GameManager : MonoBehaviour
     {
         score += points;
         onScoreChanged?.Invoke(score);
-
-        // Check for the "Win Condition" (All coins collected)
-        if (score >= 90)
-        {
-            Debug.Log("Score reached 90. All coins collected!");
-            TriggerGameOver();
-        }
+            Debug.Log($"Score updated: {score}");
     }
     public void TakeDamage(int damage)
     {
@@ -61,11 +55,10 @@ public class GameManager : MonoBehaviour
     {
         score = 0;
         health = 100;
-        
-        // Notify any listeners (like UIManager) that the values have reset
+
+        // Notify any listeners (like UIManager) that the values have reset so they can update the display accordingly 
         onScoreChanged?.Invoke(score);
         onHealthChanged?.Invoke(health);
-        
-        Debug.Log("GameManager: State Reset.");
+        Debug.Log("Game Reset: Score, Health, and Coins restored.");
     }
 }

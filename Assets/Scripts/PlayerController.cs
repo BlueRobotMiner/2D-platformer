@@ -21,6 +21,7 @@ public class PlayerController : MonoBehaviour
         if (Input.GetButtonDown("Jump") && isGrounded)
         {
             rb.velocity = new Vector2(rb.velocity.x, jumpForce);
+            AudioManager.Instance.PlaySoundEffect(AudioManager.Instance.jumpSound);
         }
     }
     
@@ -46,12 +47,16 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    void OnTriggerEnter2D(Collider2D collision)
+    // Inside PlayerController.cs
+    void OnTriggerEnter2D(Collider2D other)
     {
-        if (collision.CompareTag("Coin"))
+        if (other.CompareTag("Coin"))
         {
+            // Step 4: Use the Pool Manager to "hide" the coin
+            CoinPoolManager.Instance.ReturnCoin(other.gameObject);
+            
+            // Step 11: Update the score
             GameManager.Instance.AddScore(10);
-            Destroy(collision.gameObject);
         }
     }
 }
