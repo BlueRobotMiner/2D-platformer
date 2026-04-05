@@ -61,4 +61,8 @@ public class GameManager : MonoBehaviour
         onHealthChanged?.Invoke(health);
         Debug.Log("Game Reset: Score, Health, and Coins restored.");
     }
+    public int GetScore()
+    {
+        return score;
+    }
 }

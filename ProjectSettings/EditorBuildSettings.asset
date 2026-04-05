@@ -14,4 +14,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/GameOver.unity
     guid: 3faac34d7de762c48856a3d88545b5af
+  - enabled: 1
+    path: Assets/Scenes/HighScores.unity
+    guid: 775b0b8e3fe342b43ac129695c519a59
   m_configObjects: {}

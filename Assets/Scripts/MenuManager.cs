@@ -18,4 +18,9 @@ public class MenuManager : MonoBehaviour
         Application.Quit();
         Debug.Log("Game is exiting..."); 
     }
+
+    public void LoadHighScores()
+    {
+        SceneManager.LoadScene("HighScores");
+    }
 }
